@@ -1,0 +1,15 @@
+# Git ignore
+
+.gradle
+/local.properties
+/.idea
+/build
+/captures
+.externalNativeBuild
+/*.iml
+
+# Node
+node_modules
+
+# keystore
+*.jks

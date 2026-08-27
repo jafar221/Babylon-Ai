@@ -1,0 +1,48 @@
+# خطوات بناء TWA (Bubblewrap) وتحضير AAB — موجز بالعربي
+
+الخطوات التالية تفترض أن لديك Node.js و npm مثبتين، وأن موقعك يعمل عبر HTTPS ويحتوي على `manifest.json` و `service worker` و icons.
+
+1) تثبيت Bubblewrap CLI:
+
+   npm install -g @bubblewrap/cli
+
+2) تأكدي من الوصول إلى ملف manifest للموقع (مثال):
+
+   https://aloha-ai-clone-buddy.lovable.app/manifest.json
+
+3) ابدئي عملية التهيئة باستخدام ملف المانيفست:
+
+   bubblewrap init --manifest=https://aloha-ai-clone-buddy.lovable.app/manifest.json
+
+   - أثناء init سيُطلب منك:
+     * Package name: تأكدي أنه `com.babylon.ai` (أو ضعي الاسم المرغوب)
+     * Application name: Babylon Ai
+     * Keystore: يمكنك اختيار إنشاء keystore لاحقًا أو تزويد ملف موجود
+
+4) بناء مشروع Android الناتج:
+
+   bubblewrap build
+
+   - سينتج مجلد Android Studio project داخل المجلد الحالي (عادة `android` أو اسم المشروع).
+
+5) فتح المشروع في Android Studio:
+
+   - افتحي Android Studio -> Open -> اختاري مجلد المشروع الناتج.
+   - اسمح للـ Gradle بالمزامنة وتنزيل الحزم.
+
+6) توقيع وبناء AAB:
+
+   - من Android Studio: Build > Generate Signed Bundle / APK
+   - اختاري Android App Bundle (AAB) وحددي keystore (الذي أنشأته باستخدام الأمر في `generate-keystore.sh`).
+   - أدخلي alias وكلمة المرور ثم اكملي العملية.
+
+7) رفع AAB إلى Play Console:
+
+   - سجّلي دخولك إلى Google Play Console واختر "Create App" أو استخدمي تطبيق موجود.
+   - ارفعي ملف `.aab` ضمن قسم Release > Production أو Internal testing.
+
+
+ملاحظات ونصائح:
+- إذا أردتِ بناء AAB تلقائيًا في CI (GitHub Actions)، ستحتاجين إلى إعداد Android SDK و Java و Node.js في بيئة الـ runner وإضافة secrets للـ keystore (BASE64) وبيانات التوقيع.
+- تأكدي أن `manifest.json` على الموقع يحتوي على `start_url`, `icons` و `service worker` ليتصرف التطبيق كتطبيق PWA.
+- إذا واجهت مشاكل في `bubblewrap build`، افتحي issue أو ارسلي لي الخطأ وسأساعدك.
